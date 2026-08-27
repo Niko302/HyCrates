@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.reliableplugins.crates</groupId>
+    <artifactId>ReliableCrates</artifactId>
+    <version>1.2.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hytale.version>0.6.1</hytale.version>
+    </properties>
+
+    <repositories>
+        <!-- Publishes the versioned Server artifacts (0.6.x) -->
+        <repository>
+            <id>hytale-modding-releases</id>
+            <url>https://maven.hytale-modding.info/releases</url>
+        </repository>
+        <!-- Hytale release repository -->
+        <repository>
+            <id>hytale-release</id>
+            <url>https://maven.hytale.com/release</url>
+        </repository>
+        <!-- Hytale pre-release repository -->
+        <repository>
+            <id>hytale-pre-release</id>
+            <url>https://maven.hytale.com/pre-release</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- Resolved from the repository rather than a systemPath into libs/. The bundled
+             HytaleServer.jar is ~123 MB, over GitHub's 100 MB file limit, so it is gitignored;
+             pinning a version here keeps the build reproducible from a clean clone. -->
+        <dependency>
+            <groupId>com.hypixel.hytale</groupId>
+            <artifactId>Server</artifactId>
+            <version>${hytale.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>me.clip</groupId>
+            <artifactId>placeholderapi</artifactId>
+            <version>1.0.3</version>
+            <systemPath>${project.basedir}/libs/PlaceholderAPI-1.0.3-CurseForge.jar</systemPath>
+            <scope>system</scope>
+        </dependency>
+
+    </dependencies>
+
+
+</project>

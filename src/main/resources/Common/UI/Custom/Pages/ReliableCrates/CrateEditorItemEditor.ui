@@ -1,0 +1,207 @@
+$C = "../../Common.ui";
+
+Group {
+  LayoutMode: Top;
+  Padding: (Full: 4);
+
+  // =========================================================
+  // ICON + ITEM ID
+  // =========================================================
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 110);
+    Padding: (Bottom: 8);
+
+    Group {
+      Anchor: (Width: 96, Height: 96);
+      LayoutMode: Center;
+
+      ItemSlot #ItemPreviewIcon {
+        Anchor: (Width: 72, Height: 72);
+        ShowQualityBackground: true;
+        ShowQuantity: true;
+      }
+    }
+
+    Group { Anchor: (Width: 12); }
+
+    Group {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Label {
+        Text: "ITEM ID";
+        Style: (FontSize: 12, RenderBold: true, TextColor: #9fb3c8);
+      }
+
+      Group {
+        Anchor: (Height: 32, Top: 4);
+        Background: (Color: #1b2a3a(0.95));
+        Padding: (Left: 8, Right: 8, Top: 5, Bottom: 5);
+
+        TextField #ItemIdSearchInput {
+          FlexWeight: 1;
+          Style: (FontSize: 12, TextColor: #ffffff);
+        }
+      }
+
+      DropdownBox #ItemIdDropdown {
+        Anchor: (Height: 32, Top: 6);
+        Style: $C.@DefaultDropdownBoxStyle;
+      }
+    }
+  }
+
+  // =========================================================
+  // AMOUNT
+  // =========================================================
+  Label {
+    Text: "AMOUNT";
+    Anchor: (Top: 6);
+    Style: (FontSize: 12, RenderBold: true, TextColor: #9fb3c8);
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 28, Top: 4);
+
+    Slider #AmountSlider {
+      FlexWeight: 1;
+      Anchor: (Height: 6, Top: 11);
+      Style: $C.@DefaultSliderStyle;
+    }
+
+    Label #AmountValueLabel {
+      Anchor: (Width: 36, Height: 28, Left: 8);
+      Text: "1";
+      Style: (
+        FontSize: 12,
+        RenderBold: true,
+        TextColor: #ffffff,
+        HorizontalAlignment: Center,
+        VerticalAlignment: Center
+      );
+    }
+  }
+
+  // =========================================================
+  // REWARD NAME
+  // =========================================================
+  Label {
+    Text: "REWARD NAME";
+    Anchor: (Top: 8);
+    Style: (FontSize: 12, RenderBold: true, TextColor: #9fb3c8);
+  }
+
+  Group {
+    Anchor: (Height: 32, Top: 4);
+    Background: (Color: #1b2a3a(0.95));
+    Padding: (Left: 8, Right: 8, Top: 5, Bottom: 5);
+
+    TextField #RewardNameInput {
+      FlexWeight: 1;
+      Style: (FontSize: 12, TextColor: #ffffff);
+    }
+  }
+
+  // =========================================================
+  // CHANCE
+  // =========================================================
+  Label {
+    Text: "CHANCE";
+    Anchor: (Top: 8);
+    Style: (FontSize: 12, RenderBold: true, TextColor: #9fb3c8);
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 28, Top: 4);
+
+    Slider #ChanceSlider {
+      FlexWeight: 1;
+      Anchor: (Height: 6, Top: 11);
+      Style: $C.@DefaultSliderStyle;
+    }
+
+    Label #ChanceValueLabel {
+      Anchor: (Width: 48, Height: 28, Left: 8);
+      Text: "0.0%";
+      Style: (
+        FontSize: 12,
+        RenderBold: true,
+        TextColor: #ffffff,
+        HorizontalAlignment: Center,
+        VerticalAlignment: Center
+      );
+    }
+  }
+
+  // =========================================================
+  // COMMANDS
+  // =========================================================
+  Label {
+    Text: "COMMANDS";
+    Anchor: (Top: 10);
+    Style: (FontSize: 12, RenderBold: true, TextColor: #9fb3c8);
+  }
+
+  Group #CommandScroll {
+    FlexWeight: 1;
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Background: (Color: #0f1822(0.35));
+
+    // ⬇ Push first command down slightly
+    Padding: (Left: 6, Right: 0, Top: 6, Bottom: 4);
+
+    Group #CommandList {
+      LayoutMode: Top;
+    }
+  }
+
+  // =========================================================
+  // ACTION BUTTONS
+  // =========================================================
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 34, Top: 8);
+
+    Button #AddCommandButton {
+      FlexWeight: 1;
+      Anchor: (Height: 34);
+      Background: (Color: #2c3e50(0.95));
+      LayoutMode: Center;
+
+      Label {
+        Text: "ADD COMMAND";
+        Style: (
+          FontSize: 12,
+          RenderBold: true,
+          TextColor: #9fb3c8,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center
+        );
+      }
+    }
+
+    Group { Anchor: (Width: 6); }
+
+    Button #SaveItemButton {
+      FlexWeight: 1;
+      Anchor: (Height: 34);
+      Background: (Color: #2f6b2f(0.95));
+      LayoutMode: Center;
+
+      Label {
+        Text: "SAVE ITEM";
+        Style: (
+          FontSize: 12,
+          RenderBold: true,
+          TextColor: #bfffbf,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center
+        );
+      }
+    }
+  }
+}

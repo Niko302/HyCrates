@@ -1,0 +1,12 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "Crate_Orbit_Ring",
+      "PositionOffset": { "X": 0, "Y": 0, "Z": 0 },
+      "InitialVelocity": {
+        "Pitch": { "Min": 90, "Max": 90 },
+        "Speed": { "Min": 0.0, "Max": 0.0 }
+      }
+    }
+  ]
+}

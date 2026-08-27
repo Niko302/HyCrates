@@ -1,0 +1,53 @@
+$C = "../../Common.ui";
+
+Group {
+  // Grid cell — HARD FIXED
+  Anchor: (Width: 130, Height: 96);
+  LayoutMode: Center;
+
+  Button #SelectButton {
+    // Button itself is fixed
+    Anchor: (Width: 130, Height: 96);
+    LayoutMode: Center;
+    Padding: (Full: 0);
+
+    Group #Frame {
+      Anchor: (Width: 118, Height: 84);
+      LayoutMode: Top;
+      Padding: (Full: 6);
+
+      Background: (Color: #1a2230);
+      OutlineColor: #00000000;
+      OutlineSize: 2;
+
+      // ───── Item name (width-locked) ─────
+      Label #RewardNameLabel {
+        Anchor: (Width: 106, Height: 14);
+        Style: (
+          FontSize: 10,
+          RenderBold: true,
+          TextColor: #ffffff,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center,
+          Wrap: false
+        );
+      }
+
+      // ───── Icon ─────
+      Group {
+        Anchor: (Height: 52);
+        LayoutMode: Center;
+
+        Group {
+          Anchor: (Width: 40, Height: 40);
+          // Background: (Color: #17212c(0.85));
+          LayoutMode: Center;
+
+          ItemIcon #Icon {
+            Anchor: (Width: 60, Height: 60);
+          }
+        }
+      }
+    }
+  }
+}

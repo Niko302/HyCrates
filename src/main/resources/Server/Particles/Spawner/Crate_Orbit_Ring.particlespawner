@@ -1,0 +1,33 @@
+{
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0,
+
+  "ParticleLifeSpan": { "Min": 0.35, "Max": 0.4 },
+
+  "Particle": {
+    "Texture": "Particles/Textures/Basic/Glow.png",
+    "UVOption": "None",
+    "Animation": {
+      "0": {
+        "Opacity": 0.95,
+        "Scale": {
+          "X": { "Min": 0.16, "Max": 0.16 },
+          "Y": { "Min": 0.16, "Max": 0.16 }
+        }
+      },
+      "100": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": { "Min": 0.15, "Max": 0.15 },
+          "Y": { "Min": 0.15, "Max": 0.15 }
+        }
+      }
+    }
+  },
+
+  "SpawnBurst": true,
+  "Shape": "Cube",
+  "TotalParticles": { "Min": 1, "Max": 1 }
+}

@@ -1,0 +1,11 @@
+target/
+
+# ~123 MB, over GitHub's 100 MB file limit. The Server API is resolved from the
+# hytale-modding maven repo instead (see the Server dependency in pom.xml), so a
+# clean clone builds without it.
+libs/HytaleServer.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/

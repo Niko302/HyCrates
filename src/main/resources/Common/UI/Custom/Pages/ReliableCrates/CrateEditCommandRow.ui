@@ -1,0 +1,36 @@
+$C = "../../Common.ui";
+
+Group #RowRoot {
+  Anchor: (Height: 30);
+  LayoutMode: Left;
+  Padding: (Left: 8, Right: 8, Top: 4, Bottom: 4);
+  Background: (Color: #1b2a3a(0.85));
+
+  Label #CommandText {
+    FlexWeight: 1;
+    Text: "";
+    Style: (
+      FontSize: 12,
+      TextColor: #ffffff,
+      VerticalAlignment: Center
+    );
+  }
+
+  Button #DeleteButton {
+    Anchor: (Width: 70, Height: 22, Left: 10);
+    Background: (Color: #6b2f2f(0.90));
+    LayoutMode: Center;
+
+    Label {
+      Text: "DEL";
+      Anchor: (Height: 22);
+      Style: (
+        FontSize: 12,
+        RenderBold: true,
+        TextColor: #ffb2b2,
+        HorizontalAlignment: Center,
+        VerticalAlignment: Center
+      );
+    }
+  }
+}

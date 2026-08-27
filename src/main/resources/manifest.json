@@ -1,0 +1,16 @@
+{
+  "Group": "ReliablePlugins",
+  "Name": "ReliableCrates",
+  "Version": "1.1.9",
+  "Authors": [
+    {
+      "Name": "Rages",
+      "Url": "https://github.com/myattaw/"
+    }
+  ],
+  "Website": "https://github.com/myattaw/",
+  "Description": "A crates plugin filled with features and reliability.",
+  "Main": "com.reliableplugins.crates.ReliableCratesPlugin",
+  "ServerVersion": "*",
+  "IncludesAssetPack": true
+}

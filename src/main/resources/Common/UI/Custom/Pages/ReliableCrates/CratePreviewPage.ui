@@ -1,0 +1,118 @@
+$C = "../../Common.ui";
+
+$C.@PageOverlay {
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 860, Height: 540);
+
+    #Title {
+      Group {
+        $C.@Title #PageTitle {
+          @Text = "Crate Preview";
+        }
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 12);
+
+      Group #CrateNameBar {
+        Anchor: (Height: 46);
+        Background: (Color: #0f1822(0.60));
+        LayoutMode: Center;
+
+        Label #CrateNameLabel {
+          Text: "CRATE NAME";
+          Style: (
+            FontSize: 16,
+            RenderBold: true,
+            TextColor: #ffffff,
+            HorizontalAlignment: Center,
+            VerticalAlignment: Center
+          );
+        }
+      }
+
+      Group #GridPanel {
+        FlexWeight: 1;
+        Anchor: (Top: 12);
+        LayoutMode: Top;
+        Background: (Color: #0f1822(0.60));
+        Padding: (Full: 12);
+
+        Group #GridScroll {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+          Group #ItemGrid {
+            LayoutMode: Top;
+            Padding: (Left: 10);
+          }
+        }
+      }
+
+      Group #FooterBar {
+        Anchor: (Height: 55, Top: 12);
+        LayoutMode: Left;
+        Background: (Color: #0f1822(0.60));
+        Padding: (Left: 12, Right: 12, Top: 8, Bottom: 8);
+
+        Button #OpenButton {
+          Anchor: (Width: 260, Height: 38);
+          Background: (Color: #2f6b2f(0.95));
+          LayoutMode: Center;
+
+          Label #OpenButtonLabel {
+            Text: "OPEN";
+            Anchor: (Top: 2);
+            Style: (
+              FontSize: 14,
+              RenderBold: true,
+              TextColor: #bfffbf,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+          }
+        }
+
+        Group { FlexWeight: 1; }
+
+        Label #KeyCountLabel {
+          Text: "Key count: 0";
+          Anchor: (Width: 160, Height: 38);
+          Style: (
+            FontSize: 13,
+            RenderBold: true,
+            TextColor: #ffffff,
+            HorizontalAlignment: Center,
+            VerticalAlignment: Center
+          );
+        }
+
+        Group { FlexWeight: 1; }
+
+        Button #CloseButton {
+          Anchor: (Width: 260, Height: 38);
+          Background: (Color: #6b2f2f(0.95));
+          LayoutMode: Center;
+
+          Label #CloseButtonLabel {
+            Text: "CLOSE";
+            Anchor: (Top: 2);
+            Style: (
+              FontSize: 14,
+              RenderBold: true,
+              TextColor: #ffb2b2,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

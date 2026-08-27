@@ -1,0 +1,30 @@
+{
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0,
+  "ParticleLifeSpan": { "Min": 2.5, "Max": 2.75 },
+  "Particle": {
+    "Texture": "Particles/Textures/Fire/Fire_Ball.png",
+    "UVOption": "None",
+    "Animation": {
+      "0": {
+        "Opacity": 0.95,
+        "Scale": {
+          "X": { "Min": 0.12, "Max": 0.18 },
+          "Y": { "Min": 0.45, "Max": 0.70 }
+        }
+      },
+      "100": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": { "Min": 0.06, "Max": 0.10 },
+          "Y": { "Min": 0.25, "Max": 0.45 }
+        }
+      }
+    }
+  },
+  "SpawnBurst": true,
+  "Shape": "Cube",
+  "TotalParticles": { "Min": 1, "Max": 1 }
+}

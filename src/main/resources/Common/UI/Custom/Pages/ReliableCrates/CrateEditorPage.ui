@@ -1,0 +1,463 @@
+$C = "../../Common.ui";
+
+$C.@PageOverlay {
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 1380, Height: 650);
+
+    #Title {
+      $C.@Title {
+        Text: "CRATE EDITOR";
+      }
+    }
+
+    #Content {
+      LayoutMode: Left;
+
+      // =========================================================
+      // LEFT COLUMN — CRATES
+      // =========================================================
+      $C.@Container {
+        Anchor: (Width: 260);
+
+        #Title {
+          Label {
+            Text: "CRATES";
+            Style: $C.@DefaultButtonLabelStyle;
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+
+          Group #CrateListScroll {
+            FlexWeight: 1;
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+            Group #CrateList {
+              LayoutMode: Top;
+            }
+          }
+
+          $C.@PanelSeparatorFancy {
+            Anchor: (Left: 0, Right: 0, Height: 8, Top: 6);
+          }
+
+          $C.@SmallSecondaryTextButton {
+            Anchor: (Height: 38, Top: 6);
+            Text: "NEW CRATE";
+          }
+        }
+      }
+
+      // =========================================================
+      // CENTER COLUMN — CRATE ITEM SELECTOR
+      // =========================================================
+      $C.@Container {
+        Anchor: (Width: 690);
+
+        #Title {
+          Label {
+            Text: "CRATE ITEM SELECTOR";
+            Style: $C.@DefaultButtonLabelStyle;
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+          Padding: (Left: 8, Right: 8, Top: 6, Bottom: 6);
+
+          // ───── Item grid ─────
+          Group #MainPanel {
+            FlexWeight: 1;
+            LayoutMode: Top;
+            Background: (Color: #0f1822(0.55));
+            Padding: (Full: 8);
+
+            Group #ItemScroll {
+              FlexWeight: 1;
+              LayoutMode: TopScrolling;
+              ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+              Group #ItemGrid {
+                LayoutMode: Top;
+              }
+            }
+          }
+
+          $C.@ContentSeparator {}
+
+          // ───── Particle Settings Panel ─────
+          Group #ParticleSettingsPanel {
+            Visible: false;
+            Anchor: (Height: 140);
+            LayoutMode: Top;
+            Background: (Color: #0f1822(0.55));
+            Padding: (Left: 10, Right: 10, Top: 8, Bottom: 8);
+
+            // Header row with enabled checkbox
+            Group {
+              Anchor: (Height: 24);
+              LayoutMode: Left;
+
+              Label {
+                Anchor: (Width: 180);
+                Text: "PARTICLE ANIMATIONS";
+                Style: (
+                  FontSize: 12,
+                  RenderBold: true,
+                  TextColor: #9fb3c8,
+                  VerticalAlignment: Center
+                );
+              }
+
+              $C.@CheckBox #ParticleEnabledCheckbox {
+                Anchor: (Width: 22, Height: 22);
+              }
+
+              Label {
+                Anchor: (Width: 80, Left: 6);
+                Text: "Enabled";
+                Style: (FontSize: 11, TextColor: #dfe7ee, VerticalAlignment: Center);
+              }
+            }
+
+            Group { Anchor: (Height: 6); }
+
+            // Animation type row
+            Group {
+              Anchor: (Height: 28);
+              LayoutMode: Left;
+
+              Label {
+                Anchor: (Width: 100);
+                Text: "Animation:";
+                Style: (FontSize: 11, TextColor: #9fb3c8, VerticalAlignment: Center);
+              }
+
+              DropdownBox #ParticleTypeDropdown {
+                FlexWeight: 1;
+                Anchor: (Height: 26);
+                Style: $C.@DefaultDropdownBoxStyle;
+              }
+            }
+
+            Group { Anchor: (Height: 6); }
+
+            // Scale and Color row
+            Group {
+              Anchor: (Height: 28);
+              LayoutMode: Left;
+
+              Label {
+                Anchor: (Width: 100);
+                Text: "Scale:";
+                Style: (FontSize: 11, TextColor: #9fb3c8, VerticalAlignment: Center);
+              }
+
+              Slider #ParticleScaleSlider {
+                Anchor: (Width: 200, Height: 6);
+                Style: $C.@DefaultSliderStyle;
+              }
+
+              Label #ParticleScaleLabel {
+                Anchor: (Width: 40, Left: 8);
+                Text: "1.5";
+                Style: (FontSize: 11, TextColor: #dfe7ee, VerticalAlignment: Center, HorizontalAlignment: Center);
+              }
+
+              Group { Anchor: (Width: 20); }
+
+              Label {
+                Anchor: (Width: 50);
+                Text: "Color:";
+                Style: (FontSize: 11, TextColor: #9fb3c8, VerticalAlignment: Center);
+              }
+
+              ColorPickerDropdownBox #ParticleColorPicker {
+                Anchor: (Width: 180, Height: 28);
+                Style: $C.@DefaultColorPickerDropdownBoxStyle;
+              }
+            }
+
+            Group { Anchor: (Height: 6); }
+
+            // Offset row
+            Group {
+              Anchor: (Height: 28);
+              LayoutMode: Left;
+
+              Label {
+                Anchor: (Width: 100);
+                Text: "Offset XYZ:";
+                Style: (FontSize: 11, TextColor: #9fb3c8, VerticalAlignment: Center);
+              }
+
+              Label {
+                Anchor: (Width: 16);
+                Text: "X";
+                Style: (FontSize: 10, TextColor: #ff8888, VerticalAlignment: Center);
+              }
+
+              Group {
+                Anchor: (Width: 60, Height: 24);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 2);
+
+                NumberField #ParticleOffsetXInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 11, TextColor: #ffffff);
+                  Value: 0;
+                }
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              Label {
+                Anchor: (Width: 16);
+                Text: "Y";
+                Style: (FontSize: 10, TextColor: #88ff88, VerticalAlignment: Center);
+              }
+
+              Group {
+                Anchor: (Width: 60, Height: 24);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 2);
+
+                NumberField #ParticleOffsetYInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 11, TextColor: #ffffff);
+                  Value: 0;
+                }
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              Label {
+                Anchor: (Width: 16);
+                Text: "Z";
+                Style: (FontSize: 10, TextColor: #8888ff, VerticalAlignment: Center);
+              }
+
+              Group {
+                Anchor: (Width: 60, Height: 24);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 2);
+
+                NumberField #ParticleOffsetZInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 11, TextColor: #ffffff);
+                  Value: 0;
+                }
+              }
+
+              Group { Anchor: (Width: 16); }
+
+              Button #SaveParticlesButton {
+                Anchor: (Width: 80, Height: 26);
+                Background: (Color: #2f6b2f(0.95));
+                LayoutMode: Center;
+
+                Label {
+                  Text: "SAVE";
+                  Style: (FontSize: 12, RenderBold: true, TextColor: #bfffbf, VerticalAlignment: Center);
+                }
+              }
+            }
+          }
+
+          $C.@ContentSeparator {}
+
+          // ───── Physical key (compact) ─────
+          Group {
+            Anchor: (Height: 64);
+            LayoutMode: Top;
+            Background: (Color: #0f1822(0.55));
+            Padding: (Left: 10, Right: 10, Top: 6, Bottom: 6);
+
+            Label #PhysicalKeyLabel {
+              Anchor: (Height: 18);
+              Text: "PHYSICAL KEY: Disabled";
+              Style: (
+                FontSize: 11,
+                RenderBold: true,
+                TextColor: #9fb3c8
+              );
+            }
+
+            Group {
+              Anchor: (Height: 36, Top: 4);
+              LayoutMode: Left;
+
+              Group {
+                Anchor: (Width: 160, Height: 32);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 4);
+
+                TextField #KeySearchInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 12, TextColor: #ffffff);
+                }
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              DropdownBox #KeySelectDropdown {
+                FlexWeight: 1.4;
+                Anchor: (Height: 32);
+                Style: $C.@DefaultDropdownBoxStyle;
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              Group {
+                Anchor: (Width: 90, Height: 32);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 4);
+
+                NumberField #KeyCountInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 12, TextColor: #ffffff);
+                  Value: 1;
+                }
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              Button #SetKeyButton {
+                Anchor: (Width: 70, Height: 32);
+                Background: (Color: #2f6b2f(0.95));
+                LayoutMode: Center;
+
+                Label {
+                  Text: "SET";
+                  Style: (FontSize: 13, RenderBold: true, TextColor: #bfffbf, VerticalAlignment: Center);
+                }
+              }
+
+              Group { Anchor: (Width: 6); }
+
+              Button #UnsetKeyButton {
+                Anchor: (Width: 70, Height: 32);
+                Background: (Color: #7a2f2f(0.95));
+                LayoutMode: Center;
+
+                Label {
+                  Text: "UNSET";
+                  Style: (FontSize: 13, RenderBold: true, TextColor: #ffbfbf, VerticalAlignment: Center);
+                }
+              }
+            }
+          }
+
+          $C.@ContentSeparator {}
+
+          // ───── Add item bar (compact) ─────
+          Group #AddBar {
+            Anchor: (Height: 52);
+            LayoutMode: Left;
+            Background: (Color: #0f1822(0.55));
+            Padding: (Left: 10, Right: 10, Top: 8, Bottom: 8);
+
+            Label {
+              Text: "SEARCH ITEM TO ADD";
+              Anchor: (Width: 140, Height: 28);
+              Style: (
+                FontSize: 11,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                VerticalAlignment: Center
+              );
+            }
+
+            Group {
+              FlexWeight: 1;
+              Anchor: (Height: 28);
+              LayoutMode: Left;
+
+              Group {
+                Anchor: (Width: 150, Height: 28);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Full: 4);
+
+                TextField #ItemSearchInput {
+                  FlexWeight: 1;
+                  Style: (FontSize: 12, TextColor: #ffffff);
+                }
+              }
+
+              Group { Anchor: (Width: 8); }
+
+              DropdownBox #ItemSelectDropdown {
+                FlexWeight: 2.5;
+                Anchor: (Height: 28);
+                Style: $C.@DefaultDropdownBoxStyle;
+              }
+            }
+
+            Button #AddButton {
+              Anchor: (Width: 70, Height: 28, Left: 8);
+              Background: (Color: #2f6b2f(0.95));
+              LayoutMode: Center;
+
+              Label {
+                Text: "ADD";
+                Style: (FontSize: 13, RenderBold: true, TextColor: #bfffbf, VerticalAlignment: Center);
+              }
+            }
+          }
+        }
+      }
+
+      // =========================================================
+      // RIGHT COLUMN — ITEM EDITOR
+      // =========================================================
+      $C.@Container {
+        Anchor: (Width: 395);
+
+        #Title {
+          Label {
+            Text: "CRATE ITEM EDITOR";
+            Style: $C.@DefaultButtonLabelStyle;
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+
+          // ===== scrollable editor area =====
+          Group #ItemEditorScroll {
+            FlexWeight: 1;
+            LayoutMode: Top;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            Visible: false;
+
+            Group #ItemEditorContent {
+              LayoutMode: Top;
+              Padding: (Full: 4);
+            }
+          }
+
+          // ===== delete item (fixed bottom) =====
+          Group #DeleteItemBar {
+            Visible: false;
+            LayoutMode: Top;
+
+            $C.@PanelSeparatorFancy {
+              Anchor: (Left: 0, Right: 0, Height: 8, Top: 6);
+            }
+
+            $C.@CancelTextButton #DeleteItemButton {
+              Anchor: (Height: 38, Top: 6);
+              Text: "DELETE ITEM";
+            }
+          }
+        }
+
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

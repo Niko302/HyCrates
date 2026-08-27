@@ -1,0 +1,13 @@
+$C = "../../Common.ui";
+
+Group {
+  Anchor: (Width: 110, Height: 110);
+  LayoutMode: Center;
+  TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+
+  ItemSlot #Icon {
+    Anchor: (Width: 96, Height: 96);
+    ShowQualityBackground: true;
+    ShowQuantity: false;
+  }
+}

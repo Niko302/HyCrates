@@ -1,0 +1,33 @@
+$C = "../../Common.ui";
+
+Group {
+  Anchor: (Width: 270, Height: 54);
+  LayoutMode: Center;
+
+  Button #SelectButton {
+    Anchor: (Height: 54);
+    LayoutMode: Center;
+    Padding: (Full: 0);
+
+    Group #Frame {
+      Anchor: (Left: 10, Width: 230, Height: 46);
+      LayoutMode: Left;
+      Padding: (Left: 14, Right: 14);
+
+      Background: (Color: #141d27);
+      OutlineColor: #00000000;
+      OutlineSize: 2;
+
+      Label #CrateName {
+        FlexWeight: 1;
+        Text: "Crate Name";
+        Style: (
+          FontSize: 16,
+          RenderBold: true,
+          TextColor: #dfe7ee,
+          VerticalAlignment: Center
+        );
+      }
+    }
+  }
+}

@@ -1,0 +1,375 @@
+$C = "../../Common.ui";
+
+$C.@PageOverlay {
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 860, Height: 540);
+
+    #Title {
+      Group {
+        $C.@Title { @Text = "Edit Crate Item"; }
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 12);
+
+      // ======= TOP FORM PANEL =======
+      Group #TopPanel {
+        Anchor: (Height: 150);
+        LayoutMode: Left;
+        Padding: (Full: 8);
+        Background: (Color: #0f1822(0.65));
+
+        // ======= ICON =======
+        Group #IconPanel {
+          Anchor: (Width: 120, Height: 120);
+          LayoutMode: Center;
+
+          Group {
+            Anchor: (Width: 84, Height: 110, Top: 2);
+            LayoutMode: Top;
+
+            Group {
+              Anchor: (Width: 84, Height: 84);
+              LayoutMode: Center;
+              Background: (Color: #17212c(0.85));
+
+              ItemSlot #ItemPreviewIcon {
+                Anchor: (Width: 70, Height: 70);
+                ShowQualityBackground: true;
+                ShowQuantity: true;
+              }
+            }
+
+            Group {
+              Anchor: (Height: 12);
+            }
+
+            Button #DeleteItemButton {
+              Anchor: (Width: 84, Height: 26);
+              Background: (Color: #6b2f2f(0.95));
+              LayoutMode: Center;
+
+              Label {
+                Text: "DELETE ITEM";
+                Style: (
+                  FontSize: 11,
+                  RenderBold: true,
+                  TextColor: #ffb2b2,
+                  HorizontalAlignment: Center,
+                  VerticalAlignment: Center
+                );
+              }
+            }
+          }
+        }
+
+        // ======= FIELDS =======
+        Group #FieldsPanel {
+          FlexWeight: 1;
+          LayoutMode: Top;
+          Padding: (Left: 14, Right: 6);
+
+          // ===== Item ID Row =====
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 32);
+
+            Label {
+              Text: "ITEM ID";
+              Anchor: (Width: 120, Height: 32);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                VerticalAlignment: Center
+              );
+            }
+
+            // ✅ SEARCH + DROPDOWN
+            Group {
+              FlexWeight: 1;
+              Anchor: (Height: 32);
+              LayoutMode: Left;
+
+              // search box background
+              Group {
+                Anchor: (Width: 170, Height: 32);
+                Background: (Color: #1b2a3a(0.95));
+                Padding: (Left: 6, Right: 6, Top: 5, Bottom: 5);
+
+                TextField #ItemIdSearchInput {
+                  FlexWeight: 1;
+                  Anchor: (Height: 32);
+                  Style: (FontSize: 12, TextColor: #ffffff);
+                  Value: "";
+                }
+              }
+
+              // spacing
+              Group {
+                Anchor: (Width: 12, Height: 32);
+              }
+
+              // dropdown
+              DropdownBox #ItemIdDropdown {
+                FlexWeight: 3;
+                Anchor: (Height: 32);
+                Style: $C.@DefaultDropdownBoxStyle;
+              }
+            }
+
+            Button #UpdateItemIdButton {
+              Anchor: (Width: 110, Height: 32, Left: 10);
+              Background: (Color: #2c3e50(0.95));
+              LayoutMode: Center;
+
+              Label {
+                Text: "UPDATE";
+                Style: (
+                  FontSize: 12,
+                  RenderBold: true,
+                  TextColor: #ffffff,
+                  HorizontalAlignment: Center,
+                  VerticalAlignment: Center
+                );
+              }
+            }
+          }
+
+          // ===== Amount Row =====
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 28, Top: 6);
+
+            Label {
+              Text: "AMOUNT";
+              Anchor: (Width: 120, Height: 28);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                VerticalAlignment: Center
+              );
+            }
+
+            Slider #AmountSlider {
+              FlexWeight: 1;
+              Anchor: (Height: 6, Top: 12);
+              Style: $C.@DefaultSliderStyle;
+            }
+
+            Label #AmountValueLabel {
+              Text: "1";
+              Anchor: (Width: 40, Height: 28, Left: 10);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #ffffff,
+                HorizontalAlignment: Center,
+                VerticalAlignment: Center
+              );
+            }
+          }
+
+          // ===== Reward Name Row =====
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 32, Top: 6);
+
+            Label {
+              Text: "REWARD NAME";
+              Anchor: (Width: 120, Height: 32);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                VerticalAlignment: Center
+              );
+            }
+
+            Group {
+              FlexWeight: 1;
+              Anchor: (Height: 32);
+              Background: (Color: #1b2a3a(0.95));
+              Padding: (Left: 8, Right: 8, Top: 5, Bottom: 5);
+
+              TextField #RewardNameInput {
+                Anchor: (Height: 32);
+                FlexWeight: 1;
+                Style: (FontSize: 12, TextColor: #ffffff);
+                Value: "";
+              }
+            }
+
+            Button #UpdateRewardNameButton {
+              Anchor: (Width: 110, Height: 32, Left: 10);
+              Background: (Color: #2c3e50(0.95));
+              LayoutMode: Center;
+
+              Label {
+                Text: "UPDATE";
+                Style: (
+                  FontSize: 12,
+                  RenderBold: true,
+                  TextColor: #ffffff,
+                  HorizontalAlignment: Center,
+                  VerticalAlignment: Center
+                );
+              }
+            }
+          }
+
+          // ===== Chance Row =====
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 28, Top: 6);
+
+            Label {
+              Text: "CHANCE";
+              Anchor: (Width: 120, Height: 28);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                VerticalAlignment: Center
+              );
+            }
+
+            Slider #ChanceSlider {
+              FlexWeight: 1;
+              Anchor: (Height: 6, Top: 12);
+              Style: $C.@DefaultSliderStyle;
+            }
+
+            Label #ChanceValueLabel {
+              Text: "50%";
+              Anchor: (Width: 55, Height: 28, Left: 10);
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #ffffff,
+                HorizontalAlignment: Center,
+                VerticalAlignment: Center
+              );
+            }
+          }
+        }
+      }
+
+      // ======= COMMAND LIST PANEL =======
+      Group #CommandsPanel {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Padding: (Full: 10);
+        Background: (Color: #0f1822(0.65));
+        Anchor: (Top: 10);
+
+        Label {
+          Text: "COMMANDS";
+          Anchor: (Height: 22);
+          Style: (
+            FontSize: 12,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+        }
+
+        Group #CommandScroll {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          Anchor: (Top: 8);
+          Background: (Color: #0f1822(0.35));
+          Padding: (Full: 6);
+
+          Group #CommandList {
+            LayoutMode: Top;
+          }
+        }
+
+        Group #CommandInputRow {
+          Anchor: (Height: 34, Top: 10);
+          LayoutMode: Left;
+
+          Group {
+            FlexWeight: 1;
+            Anchor: (Height: 34);
+            Background: (Color: #1b2a3a(0.95));
+            Padding: (Left: 8, Right: 8, Top: 6, Bottom: 6);
+
+            TextField #CommandInput {
+              Anchor: (Height: 34);
+              FlexWeight: 1;
+              Style: (FontSize: 12, TextColor: #ffffff);
+              Value: "";
+            }
+          }
+
+          Button #AddCommandButton {
+            Anchor: (Width: 160, Height: 34, Left: 10);
+            Background: (Color: #2c3e50(0.95));
+            LayoutMode: Center;
+
+            Label {
+              Text: "ADD COMMAND";
+              Style: (
+                FontSize: 12,
+                RenderBold: true,
+                TextColor: #9fb3c8,
+                HorizontalAlignment: Center,
+                VerticalAlignment: Center
+              );
+            }
+          }
+        }
+      }
+
+      // ======= SAVE / BACK =======
+      Group #ButtonRow {
+        Anchor: (Height: 48, Top: 12);
+        LayoutMode: Left;
+
+        Button #SaveButton {
+          FlexWeight: 1;
+          Anchor: (Height: 42);
+          Background: (Color: #2f6b2f(0.95));
+          LayoutMode: Center;
+
+          Label {
+            Text: "SAVE";
+            Style: (
+              FontSize: 14,
+              RenderBold: true,
+              TextColor: #bfffbf,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+          }
+        }
+
+        Button #BackButton {
+          FlexWeight: 1;
+          Anchor: (Height: 42, Left: 12);
+          Background: (Color: #6b2f2f(0.95));
+          LayoutMode: Center;
+
+          Label {
+            Text: "BACK";
+            Style: (
+              FontSize: 14,
+              RenderBold: true,
+              TextColor: #ffb2b2,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}
